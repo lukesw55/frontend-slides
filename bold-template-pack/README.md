@@ -75,3 +75,21 @@ When generating final slides:
   presentation, not override message or structure.
 - Verify rendered output for both text overflow and panel overlap. A card can
   pass `scrollHeight` checks while still being covered by another grid panel.
+
+## Maintenance
+
+When adding, removing, or renaming templates:
+
+1. Update `selection-index.json`.
+2. Ensure every indexed template has both `preview.md` and `design.md`.
+3. Keep `template_count` equal to the number of folders in `templates/`.
+4. Run repository validation from the repo root:
+   ```bash
+   python scripts/validate-repo.py
+   ```
+5. If you edited the root pack, sync the plugin copy:
+   ```bash
+   bash scripts/sync-plugin-skill.sh
+   ```
+
+The validator treats the selection index as the source of truth for progressive loading. Missing previews, missing design docs, duplicate slugs, or root/plugin drift will fail validation.
