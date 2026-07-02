@@ -1,5 +1,23 @@
 .DS_Store
+*.log
+
+# Local agent/design outputs
 .claude-design/
+.frontend-slides/
+
+# JavaScript tooling and deploy cache
 node_modules/
 .vercel/
-*.log
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Generated release/export artifacts
+dist/
+*.zip
+*.pdf
+tmp/
+temp/
