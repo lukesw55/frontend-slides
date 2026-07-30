@@ -361,8 +361,10 @@ def validate_script_syntax(report: Report) -> None:
 
     bash = "bash"
     for sh_path in sorted((ROOT / "scripts").glob("*.sh")):
+        # Relative POSIX path: a native Windows path (C:\...) loses its
+        # backslashes when Git Bash parses the argument.
         result = subprocess.run(
-            [bash, "-n", str(sh_path)],
+            [bash, "-n", sh_path.relative_to(ROOT).as_posix()],
             cwd=ROOT,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
